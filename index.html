@@ -1,0 +1,243 @@
+<!-- ================ index.html ================ -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة اللقاءات الآمنة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الصفحة الرئيسية -->
+    <div class="container" id="mainPage">
+        <div class="warning-banner">
+            ⚠️ تحذير هام: هذا الموقع مخصص للأشخاص البالغين العقلاء الذين تجاوزوا 19 عامًا فقط. لا يُسمح بمشاركة الموقع مع أي شخص دون السن القانونية.
+        </div>
+        <h2>مرحباً بك في منصة اللقاءات الآمنة</h2>
+        <p class="subtitle">يرجى تحديد هويتك لإكمال التسجيل</p>
+        <div class="gender-selection">
+            <div class="gender-card" onclick="selectGender('man')">
+                <div class="gender-icon">👨</div>
+                <h3>رجل</h3>
+                <p>أبحث عن شريكة حياتي</p>
+            </div>
+            <div class="gender-card" onclick="selectGender('woman')">
+                <div class="gender-icon">👩</div>
+                <h3>امرأة</h3>
+                <p>أبحث عن شريك حياتي</p>
+            </div>
+        </div>
+        <div class="security-note">
+            <p>🔒 الموقع يحافظ على السرية التامة لبياناتك</p>
+            <p>✅ ضمان موافقة الطرفين قبل التنفيذ</p>
+        </div>
+    </div>
+
+    <!-- صفحة تسجيل الرجل -->
+    <div class="container" id="manPage" style="display:none;">
+        <div class="warning-banner">🔞 يجب أن يكون عمرك 19 سنة على الأقل - السرية التامة مطلوبة</div>
+        <h2>📝 بياناتك الشخصية (رجل)</h2>
+        <form id="manForm">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" id="manFullname" required>
+            <label>العمر:</label>
+            <input type="number" id="manAge" min="19" max="100" required>
+            <label>الطول (سم):</label>
+            <input type="number" id="manHeight" required>
+            <label>لون البشرة:</label>
+            <select id="manSkin" required>
+                <option value="">اختر</option>
+                <option>فاتح جدًا</option><option>فاتح</option><option>قمحي</option>
+                <option>أسمر</option><option>داكن</option>
+            </select>
+            <label>الحالة الاجتماعية:</label>
+            <select id="manMaritalStatus" required>
+                <option value="">اختر</option>
+                <option>أعزب</option><option>متزوج</option><option>مطلق</option>
+            </select>
+            <label>رقم الهاتف (واتساب):</label>
+            <input type="tel" id="manPhone" placeholder="01xxxxxxxxx" required>
+            <label>محافظة السكن:</label>
+            <select id="manCity" required>
+                <option>الخرطوم</option><option>أم درمان</option><option>بحري</option>
+                <option>القاهرة</option><option>الإسكندرية</option><option>الجيزة</option>
+                <option>مدني</option><option>الحصاحيصا</option><option>المناقل</option>
+                <option>سنار</option><option>القضارف</option><option>رفاعة</option>
+                <option>عطبرة+شندي</option><option>الابيض</option><option>الفاو</option>
+                <option>الشمالية</option><option>البورت</option><option>كسلا</option>
+            </select>
+            <h3 style="margin-top:30px;">👩 مواصفات المرأة التي تبحث عنها</h3>
+            <label>العمر المطلوب:</label>
+            <input type="number" id="manTargetAge" required>
+            <label>الطول المطلوب (سم):</label>
+            <input type="number" id="manTargetHeight" required>
+            <label>لون البشرة المطلوب:</label>
+            <select id="manTargetSkin" required>
+                <option>فاتح</option><option>قمحي</option><option>أسمر</option><option>داكن</option>
+            </select>
+            <label>الحالة الاجتماعية المطلوبة:</label>
+            <select id="manTargetMaritalStatus" required>
+                <option>عزباء</option><option>مطلقة</option><option>أرملة</option>
+            </select>
+            <label>شروط إضافية (اختياري):</label>
+            <textarea id="manExtraConditions" rows="3" placeholder="مثال: غير مدخنة، متعلمة... (اتركها فارغة إذا لا توجد شروط)"></textarea>
+            <button type="button" onclick="skipManConditions()">تخطي الشروط الإضافية ➡️</button>
+            <h3 style="margin-top:30px;">📋 أسئلة هامة</h3>
+            <label>هل أنت جاهز للارتباط الجاد؟</label>
+            <div class="radio-group">
+                <label><input type="radio" name="manReady" value="نعم" required> نعم</label>
+                <label><input type="radio" name="manReady" value="لا"> لا</label>
+                <label><input type="radio" name="manReady" value="غير متأكد"> غير متأكد</label>
+            </div>
+            <label>هل تحافظ على السرية التامة؟</label>
+            <div class="radio-group">
+                <label><input type="radio" name="manPrivacy" value="نعم" required> نعم</label>
+                <label><input type="radio" name="manPrivacy" value="لا"> لا</label>
+            </div>
+            <label>هل هذه أول مقابلة لك من هذا النوع؟</label>
+            <div class="radio-group">
+                <label><input type="radio" name="manFirstTime" value="نعم" required> نعم</label>
+                <label><input type="radio" name="manFirstTime" value="لا"> لا</label>
+            </div>
+            <label>هل تستطيع السفر والمبيت خارج مدينتك؟</label>
+            <div class="radio-group">
+                <label><input type="radio" name="manTravel" value="نعم" required> نعم</label>
+                <label><input type="radio" name="manTravel" value="لا"> لا</label>
+            </div>
+            <button type="submit">متابعة إلى الدفع 💰</button>
+        </form>
+        <button onclick="goBackHome()" style="background:#6c757d; margin-top:10px;">🔙 العودة للرئيسية</button>
+    </div>
+
+    <!-- صفحة الدفع -->
+    <div class="container" id="paymentPage" style="display:none;">
+        <div class="warning-banner">💰 الخطوة الأخيرة: الدفع وتأكيد الطلب</div>
+        <h2>اختر طريقة الدفع المناسبة</h2>
+        <div id="paymentOptions">
+            <div class="payment-option" onclick="selectPayment('normal')">
+                <h3>📌 طلب عادي</h3>
+                <p>المبلغ: <strong style="color:#b45309; font-size:28px;">35,000</strong> جنيه سوداني</p>
+                <small>المعالجة خلال 48 ساعة</small>
+            </div>
+            <div class="payment-option" onclick="selectPayment('urgent')">
+                <h3>⚡ طلب مستعجل</h3>
+                <p>المبلغ: <strong style="color:#b45309; font-size:28px;">40,000</strong> جنيه سوداني</p>
+                <small>المعالجة خلال 24 ساعة + أولوية قصوى</small>
+            </div>
+        </div>
+        <div class="account-box" id="accountBox" style="display:none;">
+            <p>💰 رقم حساب ماي كاشي للتحويل:</p>
+            <div class="copy-area">
+                <input type="text" value="400963087" id="accountNumber" readonly>
+                <button onclick="copyToClipboard('400963087')">نسخ 📋</button>
+            </div>
+            <p id="amountDisplay" style="font-size:22px; font-weight:bold; color:#b45309;"></p>
+            <p>⚠️ بعد التحويل، ارفع صورة الإيصال هنا:</p>
+            <input type="file" id="receipt" accept="image/*" required>
+            <button onclick="submitPayment()" style="margin-top:15px;">✔️ تأكيد الدفع ورفع الإيصال</button>
+        </div>
+        <div id="successMsg" style="display:none; text-align:center; background:#d4edda; padding:20px; border-radius:28px;">
+            <h3>✅ تم استلام طلبك بنجاح</h3>
+            <p>سيتم مراجعة الإيصال خلال 60 ثانية، ثم سيصلك إشعار مصور عبر واتساب لترتيب المقابلة.</p>
+        </div>
+        <button onclick="goBackHome()" style="background:#6c757d; margin-top:10px;">🔙 العودة للرئيسية</button>
+    </div>
+
+    <!-- صفحة تسجيل المرأة -->
+    <div class="container" id="womanPage" style="display:none;">
+        <div class="warning-banner">🌸 هذا الموقع يحافظ على السرية التامة للنساء</div>
+        <h2>📝 بياناتك الشخصية (سيدة)</h2>
+        <p style="color:#2b6e4f; background:#e0f2e9; padding:12px; border-radius:20px;">✅ لا يوجد أي مبلغ مالي مطلوب منكِ لإكمال التسجيل.</p>
+        <form id="womanForm">
+            <label>الاسم الثلاثي:</label>
+            <input type="text" id="womanFullname" required>
+            <label>العمر:</label>
+            <input type="number" id="womanAge" min="19" max="100" required>
+            <label>الطول (سم):</label>
+            <input type="number" id="womanHeight" required>
+            <label>لون البشرة:</label>
+            <select id="womanSkin" required>
+                <option>اسمر</option><option>ابيض</option>
+                <option>فاتح جدًا</option><option>فاتح</option><option>قمحي</option>
+                <option>أسمر</option><option>داكن</option>
+            </select>
+            <label>الحالة الاجتماعية:</label>
+            <select id="womanMaritalStatus" required>
+                <option>عزباء</option><option>مطلقة</option><option>أرملة</option>
+                <option>متزوجة</option>
+            </select>
+            <label>رقم الهاتف (واتساب):</label>
+            <input type="tel" id="womanPhone" required>
+            <label>مكان السكن :</label>
+            <select id="womanCity" required>
+                <option>الخرطوم</option><option>أم درمان</option><option>بحري</option>
+                <option>القاهرة</option><option>الإسكندرية</option><option>الجيزة</option>
+                <option>مدني</option><option>الحصاحيصا</option><option>المناقل</option>
+                <option>سنار</option><option>القضارف</option><option>رفاعة</option>
+                <option>عطبرة+شندي</option><option>الابيض</option><option>الفاو</option>
+                <option>الشمالية</option><option>البورت</option><option>كسلا</option>
+            </select>
+            <label>هل توافقين على مقابلة الرجل بعد التحقق من هويته؟</label>
+            <div class="radio-group">
+                <label><input type="radio" name="womanAccept" value="نعم" required> نعم</label>
+                <label><input type="radio" name="womanAccept" value="لا"> لا</label>
+            </div>
+            <button type="submit">تسجيل البيانات 📝</button>
+        </form>
+        <div id="womanSuccess" style="display:none; margin-top:30px; text-align:center;">
+            <div class="account-box">
+                <p>📧 تم استلام بياناتك بنجاح</p>
+                <p>✨ سيتم التواصل معك خلال 24 ساعة عبر الواتساب.</p>
+            </div>
+        </div>
+        <button onclick="goBackHome()" style="background:#6c757d; margin-top:10px;">🔙 العودة للرئيسية</button>
+    </div>
+
+    <!-- زر الحوت -->
+    <div class="whale-admin" id="whaleAdminBtn">🐋</div>
+
+    <!-- لوحة التحكم -->
+    <div id="adminPanel" class="admin-panel">
+        <h3>🔐 لوحة تحكم المدير</h3>
+        <div class="stats-box" id="statsBox">جارٍ التحميل...</div>
+        <div class="admin-tabs">
+            <button class="active" onclick="switchTab('women')">👩 بيانات النساء</button>
+            <button onclick="switchTab('men')">👨 بيانات الرجال</button>
+            <button onclick="switchTab('receipts')">🧾 الإيصالات</button>
+        </div>
+        <div id="tabWomen" class="tab-content active">
+            <div class="admin-buttons">
+                <button onclick="viewWomenData()" style="background:#8b5cf6; color:white;">👩 عرض جميع النساء</button>
+                <button onclick="exportWomenCSV()" style="background:#10b981; color:white;">📊 تصدير النساء</button>
+                <button onclick="downloadWomenJSON()" style="background:#3b82f6; color:white;">📥 تحميل JSON</button>
+                <button onclick="clearWomenData()" style="background:#ef4444; color:white;">🗑️ مسح النساء</button>
+            </div>
+            <div id="womenDataDisplay" class="data-table" style="display:none;"></div>
+        </div>
+        <div id="tabMen" class="tab-content">
+            <div class="admin-buttons">
+                <button onclick="viewMenData()" style="background:#8b5cf6; color:white;">👨 عرض جميع الرجال</button>
+                <button onclick="exportMenCSV()" style="background:#10b981; color:white;">📊 تصدير الرجال</button>
+                <button onclick="downloadMenJSON()" style="background:#3b82f6; color:white;">📥 تحميل JSON</button>
+                <button onclick="clearMenData()" style="background:#ef4444; color:white;">🗑️ مسح الرجال</button>
+            </div>
+            <div id="menDataDisplay" class="data-table" style="display:none;"></div>
+        </div>
+        <div id="tabReceipts" class="tab-content">
+            <div class="admin-buttons">
+                <button onclick="viewReceipts()" style="background:#8b5cf6; color:white;">🧾 عرض الإيصالات</button>
+                <button onclick="clearReceipts()" style="background:#ef4444; color:white;">🗑️ مسح الإيصالات</button>
+            </div>
+            <div id="receiptsDataDisplay" class="data-table" style="display:none;"></div>
+        </div>
+        <button class="close-admin" onclick="closeAdminPanel()">إغلاق</button>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 جميع الحقوق محفوظة - منصة اللقاءات الآمنة</p>
+        <p>للتواصل والدعم الفني فقط | الموقع غير مسؤول عن أي استخدام خاطئ</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
